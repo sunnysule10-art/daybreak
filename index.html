@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Daybreak — Calm Everyday Utility</title>
+  <meta name="description" content="An offline-first installable companion with daily priorities, quick notes, focus timer, ambient soundscapes, guided breathing, bill splitter, unit converter, world clock planner, and habit tracker." />
+
+  <!-- PWA Manifest & Icons -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+
+  <!-- Theme & Standalone App Metadata -->
+  <meta id="meta-theme-color" name="theme-color" content="#2F5D50" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Daybreak" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-bar">
+        <button id="brand-btn" class="brand" aria-label="Go to Today view">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v3" />
+              <path d="M5.6 6.6l2.1 2.1" />
+              <path d="M18.4 6.6l-2.1 2.1" />
+              <path d="M3 15h18" />
+              <path d="M7 15a5 5 0 0 1 10 0" />
+              <path d="M6 19h12" />
+            </svg>
+          </span>
+          <span>Daybreak</span>
+        </button>
+
+        <!-- Desktop Tabs -->
+        <nav class="nav-segmented desktop-nav" role="tablist" aria-label="Primary navigation">
+          <button data-tab="today" role="tab" aria-selected="true" class="nav-tab">Today</button>
+          <button data-tab="focus" role="tab" aria-selected="false" class="nav-tab">Focus</button>
+          <button data-tab="toolkit" role="tab" aria-selected="false" class="nav-tab">Toolkit</button>
+          <button data-tab="habits" role="tab" aria-selected="false" class="nav-tab">Habits</button>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="header-actions">
+          <span id="offline-badge" class="offline-badge hidden" title="Offline mode — all features keep working locally">Offline</span>
+          <button id="install-app-btn" class="install-btn hidden" aria-label="Install Daybreak app" title="Install Daybreak">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span class="install-label">Install</span>
+          </button>
+          <span id="header-clock" class="clock-pill">00:00</span>
+          <button id="theme-toggle-btn" class="icon-btn" aria-label="Switch color theme" title="Theme: System">
+            <svg id="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </button>
+          <button id="open-settings-btn" class="icon-btn" aria-label="Open settings" title="Settings & Data">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Tabs -->
+      <nav class="mobile-nav no-scrollbar" role="tablist" aria-label="Mobile navigation">
+        <button data-tab="today" role="tab" aria-selected="true" class="nav-tab">Today</button>
+        <button data-tab="focus" role="tab" aria-selected="false" class="nav-tab">Focus</button>
+        <button data-tab="toolkit" role="tab" aria-selected="false" class="nav-tab">Toolkit</button>
+        <button data-tab="habits" role="tab" aria-selected="false" class="nav-tab">Habits</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="container main">
+
+    <!-- ==================== TAB: TODAY ==================== -->
+    <section id="view-today" class="view-panel panel-in" aria-label="Today">
+      <div class="view-header">
+        <div>
+          <h1 id="greeting-text" class="page-title">Good morning</h1>
+          <p id="date-subtitle" class="page-subtitle">Loading date…</p>
+        </div>
+
+        <div class="horizon-box">
+          <div class="row-between muted-xs">
+            <span>Waking day left</span>
+            <span id="day-left-label" class="mono" style="color: var(--foreground); font-weight: 600;">--%</span>
+          </div>
+          <div id="day-progress-bar-wrap" class="progress-track" role="progressbar" aria-label="Waking day progress" aria-valuemin="0" aria-valuemax="100">
+            <div id="day-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="row-between muted-xs">
+            <span id="day-start-label">07:00</span>
+            <span id="day-remaining-hours" class="tabular">-- left</span>
+            <span id="day-end-label">23:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-grid split-grid-7-5">
+        <!-- Left -->
+        <div class="stack">
+          <div class="card stack">
+            <div class="row-between">
+              <div>
+                <h2 class="card-title">Priorities</h2>
+                <p class="card-subtitle">Star up to 3 things that matter most today.</p>
+              </div>
+              <div class="row">
+                <span id="task-counter" class="badge">0/0</span>
+                <button id="clear-done-btn" class="btn-text hidden">Clear done</button>
+              </div>
+            </div>
+
+            <form id="add-task-form" class="row">
+              <input id="new-task-input" class="input" type="text" maxlength="140" placeholder="Add a task for today…" aria-label="New task" />
+              <button type="submit" class="btn-primary" style="flex-shrink: 0;">Add</button>
+            </form>
+
+            <ul id="task-list" class="task-list" aria-label="Task list"></ul>
+          </div>
+
+          <div class="card stack-sm">
+            <div class="row-between" style="align-items: flex-start;">
+              <div>
+                <span class="label-xs">Daily reflection</span>
+                <p id="reflection-prompt" style="font-weight: 500; margin-top: 3px; line-height: 1.4;"></p>
+              </div>
+              <button id="shuffle-prompt-btn" class="icon-btn-ghost" title="New prompt" aria-label="Show a different reflection prompt">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                  <path d="M16 16h5v5" />
+                </svg>
+              </button>
+            </div>
+            <textarea id="reflection-input" class="textarea textarea-fixed" rows="3" placeholder="Write a few honest lines… saved privately on this device." aria-label="Daily reflection response"></textarea>
+            <div class="row-between muted-xs">
+              <span>Stored only on this device</span>
+              <span id="reflection-status">Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right -->
+        <div class="stack">
+          <div class="card stack-sm">
+            <div class="row-between" style="align-items: flex-start;">
+              <div style="min-width: 0;">
+                <h2 class="card-title">Quick notes</h2>
+                <p class="card-subtitle">Instant scratchpad for links, numbers, thoughts.</p>
+              </div>
+              <div class="row" style="gap: 4px; flex-shrink: 0;">
+                <button id="note-to-task-btn" class="btn-text" title="Send selected text or first line to Priorities">To task</button>
+                <button id="note-copy-btn" class="icon-btn-ghost" title="Copy notes" aria-label="Copy notes">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                </button>
+                <button id="note-download-btn" class="icon-btn-ghost" title="Download as .txt" aria-label="Download notes as text file">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <textarea id="scratchpad-input" class="textarea" rows="9" style="min-height: 190px;" placeholder="Paste a snippet, jot a phone number, draft a message…&#10;&#10;Everything auto-saves offline instantly." aria-label="Quick notes scratchpad"></textarea>
+
+            <div class="row-between muted-xs">
+              <span id="note-stats" class="tabular">0 words · 0 chars</span>
+              <button id="note-clear-btn" class="btn-text btn-text-danger">Clear</button>
+            </div>
+          </div>
+
+          <div class="snap-grid">
+            <button id="snap-focus-btn" class="snap-card">
+              <span class="muted-xs">Focus today</span>
+              <div class="row" style="align-items: baseline; gap: 5px;">
+                <span id="snap-focus-mins" class="snap-value">0</span>
+                <span class="muted-xs">min</span>
+              </div>
+              <span id="snap-focus-sessions" class="muted-xs">0 sessions</span>
+            </button>
+
+            <button id="snap-habits-btn" class="snap-card">
+              <span class="muted-xs">Habits today</span>
+              <div class="row" style="align-items: baseline; gap: 5px;">
+                <span id="snap-habits-done" class="snap-value">0/0</span>
+                <span class="muted-xs">done</span>
+              </div>
+              <span id="snap-habits-pct" class="muted-xs">Keep it gentle</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: FOCUS ==================== -->
+    <section id="view-focus" class="view-panel hidden panel-in" aria-label="Focus and Breath">
+      <div class="view-header">
+        <div>
+          <h1 class="page-title">Focus & Reset</h1>
+          <p class="page-subtitle">Work cleanly in blocks, or step back for a minute of calm breathing.</p>
+        </div>
+        <div class="nav-segmented" role="tablist" aria-label="Focus mode" style="align-self: flex-start;">
+          <button id="mode-timer-btn" class="nav-tab" role="tab" aria-selected="true">Timer</button>
+          <button id="mode-breathe-btn" class="nav-tab" role="tab" aria-selected="false">Breathe</button>
+        </div>
+      </div>
+
+      <!-- Timer Panel -->
+      <div id="focus-timer-panel" class="split-grid split-grid-7-5">
+        <div class="card timer-card">
+          <div class="row-wrap" style="justify-content: center;">
+            <button data-preset="focus" class="btn-chip timer-preset">Focus 25m</button>
+            <button data-preset="deep" class="btn-chip timer-preset">Deep 50m</button>
+            <button data-preset="short" class="btn-chip timer-preset">Break 5m</button>
+            <button data-preset="long" class="btn-chip timer-preset">Rest 15m</button>
+            <button data-preset="stopwatch" class="btn-chip timer-preset">Stopwatch</button>
+            <button data-preset="custom" class="btn-chip timer-preset">Custom</button>
+          </div>
+
+          <div id="custom-minutes-row" class="row hidden muted-xs">
+            <label for="custom-minutes-input">Minutes:</label>
+            <input id="custom-minutes-input" type="number" min="1" max="180" value="30" class="input input-sm mono" style="width: 68px; text-align: center;" />
+            <button id="apply-custom-btn" class="btn-secondary" style="padding: 6px 12px;">Set</button>
+          </div>
+
+          <input id="focus-intention-input" class="intention-input" type="text" maxlength="100" placeholder="What are you focusing on? (optional)" aria-label="Current focus intention" />
+
+          <div class="ring-stage">
+            <svg class="ring-svg" viewBox="0 0 220 220" aria-hidden="true">
+              <circle cx="110" cy="110" r="96" fill="none" stroke="var(--card-border)" stroke-width="6" />
+              <circle id="timer-ring" class="ring-progress" cx="110" cy="110" r="96" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="603.186" stroke-dashoffset="0" />
+            </svg>
+            <div class="ring-center">
+              <span id="timer-phase-label" class="muted-xs" style="margin-bottom: 4px;">Focus session</span>
+              <span id="timer-display" class="timer-digits">25:00</span>
+              <span id="timer-finish-eta" class="muted-xs tabular" style="margin-top: 8px;">Press Start or Space</span>
+            </div>
+          </div>
+
+          <div class="row" style="gap: 10px;">
+            <button id="timer-reset-btn" class="icon-btn" style="width: 40px; height: 40px; background: var(--content);" title="Reset" aria-label="Reset timer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </button>
+            <button id="timer-toggle-btn" class="btn-primary" style="min-width: 132px;">Start</button>
+            <button id="timer-plus5-btn" class="btn-secondary" style="height: 40px; padding: 0 12px;">+5m</button>
+            <button id="timer-complete-btn" class="icon-btn" style="width: 40px; height: 40px; background: var(--content);" title="Log & complete session" aria-label="Complete and log session">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card stack">
+            <div class="row-between">
+              <div>
+                <h2 class="card-title">Ambient sound</h2>
+                <p class="card-subtitle">Generated live offline. Layer to taste.</p>
+              </div>
+              <button id="test-chime-btn" class="btn-secondary" style="padding: 5px 10px; font-size: 12px;">Test chime</button>
+            </div>
+            <div id="soundscape-list" class="stack-sm"></div>
+            <hr class="divider" />
+            <label class="row-between muted-xs" style="cursor: pointer; user-select: none;">
+              <span>Play gentle chime when timer ends</span>
+              <input id="chime-enabled-toggle" type="checkbox" class="toggle-check" checked />
+            </label>
+          </div>
+
+          <div class="card stack-sm">
+            <div class="row-between">
+              <h2 class="card-title">Today's sessions</h2>
+              <span id="focus-total-badge" class="muted-xs mono">0 min</span>
+            </div>
+            <ul id="session-log-list" class="stack-sm" style="gap: 7px;"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Breathe Panel -->
+      <div id="focus-breathe-panel" class="card timer-card hidden" style="padding: 36px 24px;">
+        <div class="row-wrap" style="justify-content: center;">
+          <button data-breath="calm" class="btn-chip breath-pattern-btn">Calm 4–4–6</button>
+          <button data-breath="box" class="btn-chip breath-pattern-btn">Box 4–4–4–4</button>
+          <button data-breath="sleep" class="btn-chip breath-pattern-btn">Unwind 4–7–8</button>
+          <button data-breath="quick" class="btn-chip breath-pattern-btn">Reset 3–3–3</button>
+        </div>
+
+        <p id="breath-desc" class="muted-xs" style="text-align: center; max-width: 420px;">Longer exhales gently signal your nervous system to slow down.</p>
+
+        <div class="ring-stage">
+          <div class="breath-frame-ring"></div>
+          <div id="breath-outer-orb" class="breath-orb-outer" style="transform: scale(0.62);">
+            <div id="breath-inner-orb" class="breath-orb-inner" style="transform: scale(0.85);"></div>
+          </div>
+          <div class="ring-center">
+            <span id="breath-cue" style="font-size: 16px; font-weight: 600;">Ready</span>
+            <span id="breath-count" class="mono muted-xs" style="font-size: 24px; margin-top: 2px;">—</span>
+          </div>
+        </div>
+
+        <div class="row" style="gap: 14px;">
+          <button id="breath-toggle-btn" class="btn-primary" style="min-width: 132px;">Begin</button>
+          <span id="breath-cycles" class="mono muted-xs">0 cycles</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: TOOLKIT ==================== -->
+    <section id="view-toolkit" class="view-panel hidden panel-in" aria-label="Everyday Toolkit">
+      <div class="view-header">
+        <div>
+          <h1 class="page-title">Everyday Toolkit</h1>
+          <p class="page-subtitle">Fast, ad-free tools for the math and timing questions everyone runs into.</p>
+        </div>
+        <div class="nav-segmented no-scrollbar" role="tablist" aria-label="Toolkit tools" style="overflow-x: auto; max-width: 100%; align-self: flex-start;">
+          <button data-tool="split" class="nav-tab tool-tab" role="tab" aria-selected="true">Split Bill</button>
+          <button data-tool="convert" class="nav-tab tool-tab" role="tab" aria-selected="false">Convert</button>
+          <button data-tool="time" class="nav-tab tool-tab" role="tab" aria-selected="false">World Time</button>
+          <button data-tool="percent" class="nav-tab tool-tab" role="tab" aria-selected="false">Percent</button>
+        </div>
+      </div>
+
+      <!-- Tool 1: Split Bill -->
+      <div id="tool-split" class="tool-panel split-grid split-grid-7-5">
+        <div class="card stack">
+          <div class="bill-top-grid">
+            <div class="stack-sm" style="gap: 6px;">
+              <label for="bill-amount" class="label-xs">Bill subtotal</label>
+              <div class="input-prefix-wrap">
+                <span id="bill-currency-prefix" class="input-prefix">₦</span>
+                <input id="bill-amount" type="number" min="0" step="0.01" value="120" />
+              </div>
+            </div>
+            <div class="stack-sm" style="gap: 6px;">
+              <label for="bill-currency" class="label-xs">Currency</label>
+              <select id="bill-currency" class="select">
+                <option value="₦">₦ NGN</option>
+                <option value="$">$ USD</option>
+                <option value="€">€ EUR</option>
+                <option value="£">£ GBP</option>
+                <option value="₹">₹ INR</option>
+                <option value="¥">¥ JPY</option>
+                <option value="CA$">CA$ CAD</option>
+                <option value="A$">A$ AUD</option>
+                <option value="R">R ZAR</option>
+                <option value="KSh ">KSh KES</option>
+                <option value="GH₵">GH₵ GHS</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="stack-sm" style="gap: 8px;">
+            <div class="row-between">
+              <label for="bill-tip-range" class="label-xs">Tip / Service</label>
+              <span id="bill-tip-display" class="mono" style="font-size: 12px; font-weight: 600;">10%</span>
+            </div>
+            <div class="row-wrap" style="gap: 6px;">
+              <button data-tip="0" class="btn-chip tip-chip">0%</button>
+              <button data-tip="5" class="btn-chip tip-chip">5%</button>
+              <button data-tip="10" class="btn-chip tip-chip">10%</button>
+              <button data-tip="12" class="btn-chip tip-chip">12%</button>
+              <button data-tip="15" class="btn-chip tip-chip">15%</button>
+              <button data-tip="18" class="btn-chip tip-chip">18%</button>
+              <button data-tip="20" class="btn-chip tip-chip">20%</button>
+            </div>
+            <input id="bill-tip-range" type="range" min="0" max="40" step="1" value="10" class="clean-range" style="margin-top: 4px;" aria-label="Tip percentage slider" />
+          </div>
+
+          <div class="grid-2">
+            <div class="stack-sm" style="gap: 6px;">
+              <label for="bill-people" class="label-xs">Split between</label>
+              <div class="row">
+                <button id="people-minus" type="button" class="stepper-btn" aria-label="Decrease people">−</button>
+                <input id="bill-people" type="number" min="1" max="100" value="3" class="input mono" style="height: 40px; text-align: center;" />
+                <button id="people-plus" type="button" class="stepper-btn" aria-label="Increase people">+</button>
+              </div>
+            </div>
+            <div class="stack-sm" style="gap: 6px;">
+              <label for="bill-tax" class="label-xs">Tax / VAT % (optional)</label>
+              <input id="bill-tax" type="number" min="0" max="50" step="0.1" value="0" class="input mono" style="height: 40px;" />
+            </div>
+          </div>
+
+          <hr class="divider" />
+          <label class="row-between muted-xs" style="cursor: pointer; user-select: none;">
+            <span>Round up each person's share to the nearest whole unit</span>
+            <input id="bill-round-toggle" type="checkbox" class="toggle-check" />
+          </label>
+        </div>
+
+        <div class="card stack">
+          <div>
+            <span class="muted-xs">Each person pays</span>
+            <div id="split-per-person" class="summary-hero" style="margin-top: 4px;">$44.00</div>
+          </div>
+          <hr class="divider" />
+          <div class="stack-sm" style="gap: 9px;">
+            <div class="row-between"><span style="color: var(--muted-foreground);">Subtotal</span><span id="split-subtotal-out" class="mono">$120.00</span></div>
+            <div class="row-between"><span style="color: var(--muted-foreground);">Tip</span><span id="split-tip-out" class="mono">$12.00</span></div>
+            <div id="split-tax-row" class="row-between hidden"><span style="color: var(--muted-foreground);">Tax / VAT</span><span id="split-tax-out" class="mono">$0.00</span></div>
+            <hr class="divider" />
+            <div class="row-between" style="font-weight: 600;"><span>Total</span><span id="split-total-out" class="mono">$132.00</span></div>
+          </div>
+          <button id="copy-split-btn" class="btn-primary" style="width: 100%;">Copy summary to share</button>
+        </div>
+      </div>
+
+      <!-- Tool 2: Unit Converter -->
+      <div id="tool-convert" class="tool-panel hidden stack">
+        <div class="card stack">
+          <div id="conv-categories" class="row-wrap" style="gap: 6px;"></div>
+
+          <div class="conv-grid">
+            <div class="stack-sm" style="gap: 6px;">
+              <label for="conv-from-val" class="label-xs">From</label>
+              <input id="conv-from-val" type="number" step="any" value="1" class="input input-lg" />
+              <select id="conv-from-unit" class="select select-sm" aria-label="Convert from unit"></select>
+            </div>
+
+            <button id="conv-swap-btn" class="conv-swap" title="Swap units" aria-label="Swap conversion units">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="17 1 21 5 17 9" />
+                <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                <polyline points="7 23 3 19 7 15" />
+                <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+              </svg>
+            </button>
+
+            <div class="stack-sm" style="gap: 6px;">
+              <label for="conv-to-val" class="label-xs">To</label>
+              <input id="conv-to-val" type="number" step="any" class="input input-lg" />
+              <select id="conv-to-unit" class="select select-sm" aria-label="Convert to unit"></select>
+            </div>
+          </div>
+
+          <hr class="divider" />
+          <div class="row-between muted-xs">
+            <span id="conv-formula" class="mono"></span>
+            <button id="conv-copy-btn" class="btn-text" style="color: var(--foreground);">Copy result</button>
+          </div>
+        </div>
+
+        <div class="card stack-sm">
+          <h3 class="label-xs">Quick reference</h3>
+          <div id="conv-reference-grid" class="grid-3"></div>
+        </div>
+      </div>
+
+      <!-- Tool 3: World Time -->
+      <div id="tool-time" class="tool-panel hidden">
+        <div class="card stack">
+          <div class="row-between" style="flex-wrap: wrap;">
+            <div>
+              <h2 class="card-title">Time zone meeting slider</h2>
+              <p class="card-subtitle">Drag to compare times across cities for calls, family, or travel.</p>
+            </div>
+            <div class="row">
+              <button id="tz-reset-btn" class="btn-secondary">Now</button>
+              <button id="tz-copy-btn" class="btn-primary" style="padding: 8px 14px; font-size: 12.5px;">Copy times</button>
+            </div>
+          </div>
+
+          <div class="stack-sm" style="gap: 6px;">
+            <div class="row-between muted-xs">
+              <span>Shift from current time</span>
+              <span id="tz-offset-label" class="mono" style="color: var(--foreground); font-weight: 600;">Live (now)</span>
+            </div>
+            <input id="tz-slider" type="range" min="-720" max="720" step="30" value="0" class="clean-range" aria-label="Time offset slider in minutes" />
+            <div class="row-between muted-xs tabular"><span>−12h</span><span>Now</span><span>+12h</span></div>
+          </div>
+
+          <div id="tz-city-list" style="border-top: 1px solid var(--card-border);"></div>
+
+          <div class="row-wrap" style="padding-top: 12px; border-top: 1px solid var(--card-border);">
+            <select id="tz-add-select" class="select select-sm" style="flex: 1; min-width: 180px;" aria-label="Select a city to add"></select>
+            <button id="tz-add-btn" class="btn-secondary">Add city</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool 4: Percent Math -->
+      <div id="tool-percent" class="tool-panel hidden grid-2">
+        <div class="card stack-sm">
+          <h2 class="label-xs">Percentage of a number</h2>
+          <div class="row-wrap">
+            <span>What is</span>
+            <input id="p1-x" type="number" step="any" value="15" class="input input-sm mono" style="width: 78px; text-align: center;" />
+            <span>% of</span>
+            <input id="p1-y" type="number" step="any" value="240" class="input input-sm mono" style="width: 94px; text-align: center;" />
+            <span>?</span>
+          </div>
+          <button data-copy-target="p1-out" class="math-out-btn">
+            <span id="p1-out" class="math-val">36</span>
+            <span class="muted-xs">Copy</span>
+          </button>
+        </div>
+
+        <div class="card stack-sm">
+          <h2 class="label-xs">Share / Ratio</h2>
+          <div class="row-wrap">
+            <input id="p2-x" type="number" step="any" value="42" class="input input-sm mono" style="width: 90px; text-align: center;" />
+            <span>is what % of</span>
+            <input id="p2-y" type="number" step="any" value="120" class="input input-sm mono" style="width: 90px; text-align: center;" />
+            <span>?</span>
+          </div>
+          <button data-copy-target="p2-out" class="math-out-btn">
+            <span id="p2-out" class="math-val">35%</span>
+            <span class="muted-xs">Copy</span>
+          </button>
+        </div>
+
+        <div class="card stack-sm">
+          <h2 class="label-xs">Discount price</h2>
+          <div class="row-wrap">
+            <input id="p3-price" type="number" step="any" value="80" class="input input-sm mono" style="width: 92px; text-align: center;" />
+            <span>minus</span>
+            <input id="p3-disc" type="number" step="any" value="25" class="input input-sm mono" style="width: 78px; text-align: center;" />
+            <span>% off</span>
+          </div>
+          <button data-copy-target="p3-out" class="math-out-btn">
+            <div style="text-align: left;">
+              <div id="p3-out" class="math-val">60</div>
+              <div id="p3-saved" class="muted-xs tabular" style="color: var(--success);">You save 20</div>
+            </div>
+            <span class="muted-xs">Copy</span>
+          </button>
+        </div>
+
+        <div class="card stack-sm">
+          <h2 class="label-xs">Percent change</h2>
+          <div class="row-wrap">
+            <span>From</span>
+            <input id="p4-from" type="number" step="any" value="50" class="input input-sm mono" style="width: 90px; text-align: center;" />
+            <span>to</span>
+            <input id="p4-to" type="number" step="any" value="65" class="input input-sm mono" style="width: 90px; text-align: center;" />
+          </div>
+          <button data-copy-target="p4-out" class="math-out-btn">
+            <div style="text-align: left;">
+              <div id="p4-out" class="math-val">+30%</div>
+              <div id="p4-delta" class="muted-xs tabular">Difference: +15</div>
+            </div>
+            <span class="muted-xs">Copy</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: HABITS ==================== -->
+    <section id="view-habits" class="view-panel hidden panel-in" aria-label="Habits">
+      <div class="view-header">
+        <div>
+          <h1 class="page-title">Daily Habits</h1>
+          <p class="page-subtitle">Small repeats beat rare sprints.</p>
+        </div>
+
+        <div class="momentum-pill">
+          <svg width="38" height="38" viewBox="0 0 40 40" style="transform: rotate(-90deg); flex-shrink: 0;" aria-hidden="true">
+            <circle cx="20" cy="20" r="16" fill="none" stroke="var(--card-border)" stroke-width="4" />
+            <circle id="habit-ring" class="ring-progress" cx="20" cy="20" r="16" fill="none" stroke="var(--success)" stroke-width="4" stroke-linecap="round" stroke-dasharray="100.53" stroke-dashoffset="100.53" />
+          </svg>
+          <div>
+            <div id="habit-ring-title" class="mono" style="font-size: 13.5px; font-weight: 600;">0 / 0 today</div>
+            <div id="habit-ring-sub" class="muted-xs">Tap a dot to check in</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <form id="add-habit-form" class="add-habit-form">
+          <input id="new-habit-input" class="input" type="text" maxlength="60" placeholder="Add a simple daily habit (e.g., Walk 20 minutes)…" aria-label="New habit name" />
+          <div class="row">
+            <select id="new-habit-category" class="select select-sm" style="width: auto; height: 42px;" aria-label="Habit category">
+              <option value="Health">Health</option>
+              <option value="Mind">Mind</option>
+              <option value="Growth">Growth</option>
+              <option value="Connection">Connection</option>
+              <option value="Home">Home</option>
+            </select>
+            <button type="submit" class="btn-primary" style="flex-shrink: 0; height: 42px;">Add habit</button>
+          </div>
+        </form>
+
+        <div class="habit-scroll">
+          <div id="habit-matrix" class="habit-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container row-between" style="flex-wrap: wrap;">
+      <span>Daybreak · Works offline &amp; stays private on your device</span>
+      <span class="footer-shortcuts">Shortcuts: <kbd class="kbd">1–4</kbd> views · <kbd class="kbd">Space</kbd> timer</span>
+    </div>
+  </footer>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card stack">
+      <div class="row-between">
+        <h2 id="settings-title" style="font-size: 16px; font-weight: 600;">Preferences &amp; Data</h2>
+        <button id="close-settings-btn" class="icon-btn-ghost" aria-label="Close settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="stack" style="gap: 14px;">
+        <div class="stack-sm" style="gap: 6px;">
+          <label for="setting-name" class="label-xs">Your name (for greetings)</label>
+          <input id="setting-name" type="text" maxlength="40" placeholder="Optional" class="input" />
+        </div>
+
+        <div class="stack-sm" style="gap: 6px;">
+          <label for="setting-theme" class="label-xs">Appearance</label>
+          <select id="setting-theme" class="select">
+            <option value="system">Match system theme</option>
+            <option value="light">Light (Morning Paper)</option>
+            <option value="dark">Dark (Quiet Evening)</option>
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="stack-sm" style="gap: 6px;">
+            <label for="setting-day-start" class="label-xs">Day starts</label>
+            <select id="setting-day-start" class="select"></select>
+          </div>
+          <div class="stack-sm" style="gap: 6px;">
+            <label for="setting-day-end" class="label-xs">Day ends</label>
+            <select id="setting-day-end" class="select"></select>
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <div class="stack-sm" style="gap: 8px;">
+          <p class="label-xs">Portable backup (JSON)</p>
+          <div class="grid-2" style="gap: 8px;">
+            <button id="export-data-btn" class="btn-secondary">Export backup</button>
+            <label class="btn-secondary" style="cursor: pointer;" tabindex="0">
+              Import backup
+              <input id="import-data-input" type="file" accept="application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <div class="row-between">
+          <span class="muted-xs">Reset everything to defaults</span>
+          <button id="reset-all-btn" class="btn-danger-outline">Reset data</button>
+        </div>
+      </div>
+
+      <div class="row" style="justify-content: flex-end; gap: 8px;">
+        <button id="save-settings-btn" class="btn-primary">Save preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS / Manual Install Guide Modal -->
+  <div id="install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="install-title">
+    <div class="modal-card stack">
+      <div class="row-between">
+        <div class="row" style="gap: 10px;">
+          <img src="./icons/icon-192.png" alt="" width="34" height="34" style="border-radius: 9px;" />
+          <h2 id="install-title" style="font-size: 16px; font-weight: 600;">Install Daybreak</h2>
+        </div>
+        <button id="close-install-btn" class="icon-btn-ghost" aria-label="Close install guide">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <p id="install-modal-copy" class="muted-xs" style="font-size: 13px; line-height: 1.55;">
+        Add Daybreak to your home screen for instant, full-screen offline access:
+      </p>
+      <ol id="install-steps" style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--foreground);">
+        <li>Tap the <strong>Share</strong> button in Safari's toolbar.</li>
+        <li>Scroll down and choose <strong>Add to Home Screen</strong>.</li>
+        <li>Tap <strong>Add</strong> — Daybreak will launch like a native app.</li>
+      </ol>
+      <div class="row" style="justify-content: flex-end;">
+        <button id="install-got-it-btn" class="btn-primary">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-message"></span>
+    <button id="toast-action" class="toast-action hidden"></button>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

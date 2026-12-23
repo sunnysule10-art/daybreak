@@ -1,0 +1,71 @@
+{
+  "id": "./",
+  "name": "Daybreak — Calm Everyday Utility",
+  "short_name": "Daybreak",
+  "description": "An offline-first daily companion with priorities, quick notes, focus timer, ambient soundscapes, guided breathing, everyday calculators, and habit tracking.",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F8F7F4",
+  "theme_color": "#2F5D50",
+  "lang": "en",
+  "categories": ["productivity", "utilities", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today & Priorities",
+      "short_name": "Today",
+      "description": "Open your daily priorities, reflection, and quick notes",
+      "url": "./?tab=today",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Focus Timer & Breathe",
+      "short_name": "Focus",
+      "description": "Start a focus session, ambient sounds, or guided breathing",
+      "url": "./?tab=focus",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Everyday Toolkit",
+      "short_name": "Toolkit",
+      "description": "Split bills, convert units, compare world times, and quick math",
+      "url": "./?tab=toolkit",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Daily Habits",
+      "short_name": "Habits",
+      "description": "Check in on your daily habits and streaks",
+      "url": "./?tab=habits",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
